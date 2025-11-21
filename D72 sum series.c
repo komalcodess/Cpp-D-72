@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int prime(int x){
+    if(x<=1) return 0;
+    for(int i=2;i*i<=x;i++)
+        if(x%i==0) return 0;
+    return 1;
+}
+
+int sumSeries(int n){
+    int s=1;
+    for(int i=2;i<=n;i++)
+        if(prime(i)) s+=i;
+    return s;
+}
+
+int main(){
+    int n;
+    scanf("%d",&n);
+    printf("%d",sumSeries(n));
+    return 0;
+}
